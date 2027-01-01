@@ -2,20 +2,6 @@
   const $ = (s, c = document) => c.querySelector(s);
   const $$ = (s, c = document) => [...c.querySelectorAll(s)];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
-
-  // Nav, progress bar, floating button
-  const nav = $('#nav'), bar = $('#progress'), fab = $('.fab'), contact = $('#contact');
-  const onScroll = () => {
-    const y = scrollY, h = document.documentElement.scrollHeight - innerHeight;
-    nav.classList.toggle('scrolled', y > 40);
-    bar.style.width = (y / h * 100) + '%';
-    // Floating message button: only after the hero, and not once the contact form itself is in view
-    fab.classList.toggle('show', y > innerHeight * .8 && contact.getBoundingClientRect().top > innerHeight * .6);
-    if (!reduce) $('#heroBg').style.translate = `0 ${Math.min(y, innerHeight) * .18}px`;
-  };
-  addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
 
   // Mobile menu
   const burger = $('#burger'), links = $('#links');
@@ -25,75 +11,9 @@
   };
   burger.addEventListener('click', () => setMenu(!links.classList.contains('open')));
   $$('a', links).forEach(a => a.addEventListener('click', () => setMenu(false)));
-
-  // Scroll reveal
-  const io = new IntersectionObserver(es => es.forEach(e => {
-    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-  }), { threshold: .05, rootMargin: '0px 0px 12% 0px' });
-  $$('.reveal, .photo-stack, .steps li').forEach(el => io.observe(el));
-
-  if (fine && !reduce) {
-    // Spotlight following the cursor
-    const sp = $('#spotlight');
-    addEventListener('pointermove', e => {
-      sp.style.setProperty('--x', e.clientX + 'px');
-      sp.style.setProperty('--y', e.clientY + 'px');
-    }, { passive: true });
-
-    // 3D tilt + glow on cards
-    $$('.tilt').forEach(el => {
-      el.addEventListener('pointermove', e => {
-        const r = el.getBoundingClientRect();
-        const px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
-        el.style.transform = `perspective(900px) rotateX(${(.5 - py) * 8}deg) rotateY(${(px - .5) * 10}deg) translateY(-4px)`;
-        el.style.setProperty('--mx', px * 100 + '%');
-        el.style.setProperty('--my', py * 100 + '%');
-      });
-      el.addEventListener('pointerleave', () => el.style.transform = '');
-    });
-
-    // Magnetic buttons
-    $$('.magnetic').forEach(b => {
-      b.addEventListener('pointermove', e => {
-        const r = b.getBoundingClientRect();
-        b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .2}px, ${(e.clientY - r.top - r.height / 2) * .3}px)`;
-      });
-      b.addEventListener('pointerleave', () => b.style.transform = '');
-    });
-  }
-
-  // Gold sparkles in the hero
-  const cv = $('#sparkles'), ctx = cv.getContext('2d');
-  let W, H, parts = [], running = true;
-  const resize = () => {
-    const d = Math.min(devicePixelRatio || 1, 2);
-    W = cv.width = cv.offsetWidth * d; H = cv.height = cv.offsetHeight * d;
-    parts = Array.from({ length: Math.round(cv.offsetWidth / 18) }, () => spawn(true));
-  };
-  const spawn = init => ({
-    x: Math.random() * W, y: init ? Math.random() * H : H + 20,
-    r: (Math.random() * 2.2 + .6) * (W / cv.offsetWidth),
-    v: Math.random() * .5 + .2, a: Math.random() * Math.PI * 2, s: Math.random() * .03 + .01
+  addEventListener('keydown', e => {
+    if (e.key === 'Escape' && links.classList.contains('open')) { setMenu(false); burger.focus(); }
   });
-  const tick = () => {
-    if (running) {
-      ctx.clearRect(0, 0, W, H);
-      for (const p of parts) {
-        p.y -= p.v; p.a += p.s; p.x += Math.sin(p.a) * .4;
-        if (p.y < -20) Object.assign(p, spawn(false));
-        const t = .5 + Math.sin(p.a * 3) * .5;
-        ctx.globalAlpha = t * .85;
-        ctx.fillStyle = '#f5dc92';
-        ctx.shadowColor = '#d8b45a'; ctx.shadowBlur = 12;
-        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 7); ctx.fill();
-      }
-    }
-    requestAnimationFrame(tick);
-  };
-  if (!reduce) {
-    resize(); addEventListener('resize', resize); tick();
-    new IntersectionObserver(([e]) => running = e.isIntersecting).observe(cv);
-  }
 
   // FAQ: only one open at a time
   $$('.faq details').forEach(d => d.addEventListener('toggle', () => {
