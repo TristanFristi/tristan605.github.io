@@ -15,35 +15,6 @@
     if (e.key === 'Escape' && links.classList.contains('open')) { setMenu(false); burger.focus(); }
   });
 
-  // Name plate on the hero trophy: shows what the visitor types
-  const plate = $('#plaatje'), inputs = $$('input', plate), lines = $$('#gravure text');
-  const engrave = () => {
-    inputs.forEach((input, i) => {
-      const t = lines[i];
-      t.textContent = input.value;
-      t.style.fontSize = '';
-      const w = t.getComputedTextLength(), max = 296;
-      if (w > max) t.style.fontSize = parseFloat(getComputedStyle(t).fontSize) * max / w + 'px';
-    });
-  };
-  plate.addEventListener('input', () => { $('#gravure').classList.add('klaar'); engrave(); });
-  engrave();
-  document.fonts?.ready.then(engrave);
-  plate.addEventListener('submit', e => {
-    e.preventDefault();
-    const text = inputs.map(i => i.value.trim()).filter(Boolean);
-    const bericht = $('#bericht'), onderwerp = $('#onderwerp');
-    if (!onderwerp.value) onderwerp.value = 'Prijs met eigen tekst';
-    const block = `Tekst op het plaatje:\n${text.join('\n')}\n`;
-    // never overwrite what someone already wrote, only refresh our own block
-    const own = plate.dataset.block;
-    bericht.value = own && bericht.value.includes(own) ? bericht.value.replace(own, () => block)
-      : bericht.value ? `${bericht.value}\n\n${block}` : block;
-    plate.dataset.block = block;
-    $('#contact').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
-    $('#naam').focus({ preventScroll: true });
-  });
-
   // FAQ: only one open at a time
   $$('.faq details').forEach(d => d.addEventListener('toggle', () => {
     if (d.open) $$('.faq details').forEach(o => o !== d && (o.open = false));

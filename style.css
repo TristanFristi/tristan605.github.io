@@ -49,21 +49,16 @@ p{max-width:62ch}
 .hero h1{color:#fff}
 .hero .lead{max-width:36ch;margin-top:1.5rem}
 .cta{display:flex;flex-wrap:wrap;gap:.9rem;margin-top:2rem}
-.prijs{display:block;align-self:end;justify-self:center;width:100%;height:clamp(480px,calc(100svh - 250px),690px);margin-top:1.5rem}
+.prijs{display:block;align-self:end;justify-self:center;width:100%;height:clamp(480px,calc(100svh - 110px),690px);margin-top:1.5rem}
 .gravure text{font:700 27px 'Sofia Sans',system-ui,sans-serif;fill:#26343a;animation:graveer .7s linear both}
 .gravure text:nth-child(2){animation-delay:.7s}
 .gravure text:nth-child(3){animation-delay:1.4s}
-.gravure.klaar text{animation:none}
 @keyframes graveer{from{clip-path:inset(-20% 100% -20% 0)}to{clip-path:inset(-20% -2% -20% -2%)}}
 
-/* TAFEL: hier staat de beker op, met de velden voor het plaatje */
-.tafel{background:var(--marmer);padding-block:1.75rem 2rem}
-.tafel h2{font-size:1.9rem}
-.regels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:1rem;align-items:end;margin-top:1rem}
-.tafel label,.field{display:block;font-weight:700;color:var(--diep);font-size:1rem}
+/* VELDEN */
+.field{display:block;font-weight:700;color:var(--diep);font-size:1rem}
 input,textarea{display:block;width:100%;min-height:52px;margin-top:.35rem;padding:.7rem .9rem;border:2px solid #7c8d81;border-radius:6px;background:#fff;color:var(--diep);font:400 1.0625rem/1.4 'Sofia Sans',system-ui,sans-serif;resize:vertical}
 input:focus,textarea:focus{outline:3px solid var(--goud);outline-offset:0;border-color:var(--diep)}
-.klein{margin-top:.8rem;font-size:.95rem}
 
 /* OVER */
 .over{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
@@ -130,10 +125,10 @@ input:focus,textarea:focus{outline:3px solid var(--goud);outline-offset:0;border
 .footer{background:var(--veld);color:#fff;padding-bottom:2.5rem}
 .foot{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 2rem;padding-top:2rem;border-top:5px solid rgba(255,255,255,.28)}
 .slogan{font:800 1.75rem/1 var(--kop);margin-right:auto}
+.footer address{font-style:normal}
 .admin-link{padding:.6rem 0}
 
 @media (max-width:1000px){
-  .regels{grid-template-columns:repeat(2,minmax(0,1fr))}
   .burger{display:block;margin-left:-.75rem}
   .links{position:absolute;inset:100% 0 auto 0;flex-direction:column;gap:0;padding:.5rem 1.25rem 1.25rem;background:var(--veld);visibility:hidden;opacity:0;transition:opacity .15s,visibility .15s}
   .links.open{visibility:visible;opacity:1}
@@ -161,8 +156,8 @@ input:focus,textarea:focus{outline:3px solid var(--goud);outline-offset:0;border
   .brand img{width:118px}
   .nav{gap:1rem}
   .nav .btn{padding-inline:.8rem;font-size:.95rem}
-  .regels,.form{grid-template-columns:minmax(0,1fr)}
-  .cta .btn,.regels .btn,.form .btn{width:100%}
+  .form{grid-template-columns:minmax(0,1fr)}
+  .cta .btn,.form .btn{width:100%}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
