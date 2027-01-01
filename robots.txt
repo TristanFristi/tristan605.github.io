@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /beheer.html
 
-Sitemap: https://raaltesportprijzen.nl/sitemap.xml
+Sitemap: https://sportprijzensalland.nl/sitemap.xml
